@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> - Poliklinika Tizimi</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .medical-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .auth-box {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-logo i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .auth-logo h1 {
+            color: #333;
+            font-size: 24px;
+            margin: 0;
+        }
+        
+        .auth-logo p {
+            color: #666;
+            margin: 5px 0 0 0;
+        }
+        
+        .dashboard-header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .text-muted { color: #666; }
+        .d-flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .align-center { align-items: center; }
+        .gap-10 { gap: 10px; }
+        .gap-20 { gap: 20px; }
+    </style>
+</head>
+<body class="medical-bg">
+    <div class="container">
+        <% if (flash) { %>
+            <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>">
+                <i class="fas fa-<%= flash.type === 'error' ? 'exclamation-circle' : 'check-circle' %>"></i>
+                <%= flash.msg %>
+            </div>
+        <% } %>
+        
+        <% if (!user) { %>
+            <% if (page === 'login') { %>
+                <div class="auth-container">
+                    <div class="auth-box">
+                        <div class="auth-logo">
+                            <i class="fas fa-hospital-alt"></i>
+                            <h1>Poliklinika Tizimi</h1>
+                            <p>Tibbiy boshqaruv tizimi</p>
+                        </div>
+                        
+                        <form method="POST" action="/login">
+                            <div class="form-group">
+                                <label class="form-label">Email manzil</label>
+                                <input type="email" name="email" class="form-control" 
+                                       placeholder="email@poliklinika.uz" required
+                                       value="<%= data.email || '' %>">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Parol</label>
+                                <input type="password" name="password" class="form-control" 
+                                       placeholder="Parol" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-block">
+                                <i class="fas fa-sign-in-alt"></i> Kirish
+                            </button>
+                            
+                            <div class="text-center mt-20">
+                                <p class="text-muted">Hisobingiz yo'qmi? 
+                                    <a href="/register">Ro'yxatdan o'ting</a>
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-info-circle"></i>
+                                    Demo hisob: <strong>admin@poliklinika.uz / admin123</strong>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            <% } %>
+            
+            <% if (page === 'register') { %>
+                <div class="auth-container">
+                    <div class="auth-box">
+                        <div class="auth-logo">
+                            <i class="fas fa-hospital-alt"></i>
+                            <h1>Ro'yxatdan o'tish</h1>
+                            <p>Yangi hisob yarating</p>
+                        </div>
+                        
+                        <form method="POST" action="/register">
+                            <div class="d-flex gap-10">
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Ism</label>
+                                    <input type="text" name="firstName" class="form-control" 
+                                           placeholder="Ism" required
+                                           value="<%= data.firstName || '' %>">
+                                </div>
+                                
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Familiya</label>
+                                    <input type="text" name="lastName" class="form-control" 
+                                           placeholder="Familiya" required
+                                           value="<%= data.lastName || '' %>">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" 
+                                       placeholder="email@poliklinika.uz" required
+                                       value="<%= data.email || '' %>">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" name="phone" class="form-control" 
+                                       placeholder="+998 90 123 45 67"
+                                       value="<%= data.phone || '' %>">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Parol</label>
+                                <input type="password" name="password" class="form-control" 
+                                       placeholder="Parol" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Parolni tasdiqlash</label>
+                                <input type="password" name="confirmPassword" class="form-control" 
+                                       placeholder="Parolni qayta kiriting" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-block">
+                                <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                            </button>
+                            
+                            <div class="text-center mt-20">
+                                <p class="text-muted">Hisobingiz bormi? 
+                                    <a href="/login">Kirish</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            <% } %>
+        <% } else { %>
+            <div class="navbar">
+                <div class="nav-logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <span>Poliklinika Tizimi</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="/dashboard" class="nav-link <%= page === 'dashboard' ? 'active' : '' %>">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                                        <a href="/patients" class="nav-link <%= page === 'patients' ? 'active' : '' %>">
+                        <i class="fas fa-user-injured"></i> Bemorlar
+                    </a>
+                    <a href="/doctors" class="nav-link <%= page === 'doctors' ? 'active' : '' %>">
+                        <i class="fas fa-user-md"></i> Shifokorlar
+                    </a>
+                    <a href="/appointments" class="nav-link <%= page === 'appointments' ? 'active' : '' %>">
+                        <i class="fas fa-calendar-check"></i> Navbatlar
+                    </a>
+                    <a href="/settings" class="nav-link <%= page === 'settings' ? 'active' : '' %>">
+                        <i class="fas fa-cog"></i> Sozlamalar
+                    </a>
+                    <a href="/logout" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i> Chiqish
+                    </a>
+                </div>
+            </div>
+            
+            <div class="dashboard-header">
+                <div class="d-flex justify-between align-center">
+                    <div>
+                        <h1><%= pageTitle %></h1>
+                        <p class="text-muted">
+                            Xush kelibsiz, <strong><%= user.name %></strong>!
+                            (<%= user.role === 'admin' ? 'Admin' : 'Xodim' %>)
+                        </p>
+                    </div>
+                    <div class="text-muted">
+                        <i class="fas fa-clock"></i>
+                        <span id="currentTime"><%= new Date().toLocaleTimeString('uz-UZ') %></span>
+                    </div>
+                </div>
+            </div>
+            
+            <% if (page === 'dashboard') { %>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-user-injured" style="color: #667eea;"></i>
+                        <div class="stat-number"><%= data.stats.patients || 0 %></div>
+                        <div class="stat-label">Jami Bemorlar</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-user-md" style="color: #10b981;"></i>
+                        <div class="stat-number"><%= data.stats.doctors || 0 %></div>
+                        <div class="stat-label">Shifokorlar</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check" style="color: #f59e0b;"></i>
+                        <div class="stat-number"><%= data.stats.appointments || 0 %></div>
+                        <div class="stat-label">Jami Navbatlar</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day" style="color: #ef4444;"></i>
+                        <div class="stat-number"><%= data.stats.appointmentsToday || 0 %></div>
+                        <div class="stat-label">Bugungi Navbatlar</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-header mt-20">
+                    <h2>Tezkor Amallar</h2>
+                    <div class="d-flex gap-10 mt-20">
+                        <a href="/patients/new" class="btn">
+                            <i class="fas fa-user-plus"></i> Yangi bemor
+                        </a>
+                        <a href="/appointments" class="btn">
+                            <i class="fas fa-calendar-plus"></i> Yangi navbat
+                        </a>
+                        <a href="/doctors" class="btn">
+                            <i class="fas fa-user-md"></i> Shifokorlar
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="dashboard-header mt-20">
+                    <h2>So'nggi Faoliyat</h2>
+                    <p class="text-muted">Tizimga xush kelibsiz! Dashboardingiz bo'sh.</p>
+                </div>
+            <% } %>
+            
+            <% if (page === 'patients') { %>
+                <div class="dashboard-header">
+                    <div class="d-flex justify-between align-center">
+                        <h2>Bemorlar Ro'yxati</h2>
+                        <a href="/patients/new" class="btn">
+                            <i class="fas fa-user-plus"></i> Yangi bemor
+                        </a>
+                    </div>
+                </div>
+                
+                <% if (data.patients && data.patients.length > 0) { %>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Ism Familiya</th>
+                                    <th>Telefon</th>
+                                    <th>Email</th>
+                                    <th>Jins</th>
+                                    <th>Tashxis</th>
+                                    <th>Qo'shilgan sana</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% data.patients.forEach(patient => { %>
+                                    <tr>
+                                        <td><%= patient.id %></td>
+                                        <td>
+                                            <strong><%= patient.firstName %> <%= patient.lastName %></strong>
+                                        </td>
+                                        <td><%= patient.phone || 'Kiritilmagan' %></td>
+                                        <td><%= patient.email || 'Kiritilmagan' %></td>
+                                        <td>
+                                            <% if (patient.gender === 'male') { %>
+                                                <span class="text-muted">Erkak</span>
+                                            <% } else if (patient.gender === 'female') { %>
+                                                <span class="text-muted">Ayol</span>
+                                            <% } else { %>
+                                                <span class="text-muted">-</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <% if (patient.diagnosis) { %>
+                                                <span style="color: #ef4444;"><%= patient.diagnosis %></span>
+                                            <% } else { %>
+                                                <span class="text-muted">Tashxis qo'yilmagan</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <%= new Date(patient.createdAt).toLocaleDateString('uz-UZ') %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="dashboard-header text-center">
+                        <i class="fas fa-user-injured" style="font-size: 48px; color: #ccc; margin: 20px 0;"></i>
+                        <h3>Bemorlar topilmadi</h3>
+                        <p class="text-muted">Yangi bemor qo'shish uchun "Yangi bemor" tugmasini bosing</p>
+                    </div>
+                <% } %>
+            <% } %>
+            
+            <% if (page === 'patient_new') { %>
+                <div class="dashboard-header">
+                    <h2>Yangi Bemor Qo'shish</h2>
+                </div>
+                
+                <div class="dashboard-header">
+                    <form method="POST" action="/patients">
+                        <div class="d-flex gap-10">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Ism *</label>
+                                <input type="text" name="firstName" class="form-control" 
+                                       placeholder="Ism" required>
+                            </div>
+                            
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Familiya *</label>
+                                <input type="text" name="lastName" class="form-control" 
+                                       placeholder="Familiya" required>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-10">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Telefon</label>
+                                <input type="tel" name="phone" class="form-control" 
+                                       placeholder="+998 90 123 45 67">
+                            </div>
+                            
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" 
+                                       placeholder="email@example.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Jins</label>
+                            <select name="gender" class="form-control">
+                                <option value="">Tanlang</option>
+                                <option value="male">Erkak</option>
+                                <option value="female">Ayol</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Manzil</label>
+                            <textarea name="address" class="form-control" rows="2" 
+                                      placeholder="To'liq manzil"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tashxis</label>
+                            <textarea name="diagnosis" class="form-control" rows="3" 
+                                      placeholder="Asosiy tashxis"></textarea>
+                        </div>
+                        
+                        <div class="d-flex gap-10">
+                            <button type="submit" class="btn" style="flex: 1;">
+                                <i class="fas fa-save"></i> Saqlash
+                            </button>
+                            <a href="/patients" class="btn" style="flex: 1; background: #6b7280;">
+                                <i class="fas fa-times"></i> Bekor qilish
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            <% } %>
+            
+            <% if (page === 'doctors') { %>
+                <div class="dashboard-header">
+                    <div class="d-flex justify-between align-center">
+                        <h2>Shifokorlar Ro'yxati</h2>
+                    </div>
+                </div>
+                
+                <% if (data.doctors && data.doctors.length > 0) { %>
+                    <div class="stats-grid">
+                        <% data.doctors.forEach(doctor => { %>
+                            <div class="stat-card" style="text-align: left;">
+                                <div class="d-flex align-center gap-10">
+                                    <i class="fas fa-user-md" style="font-size: 24px; color: #10b981;"></i>
+                                    <div>
+                                        <h3 style="margin: 0;"><%= doctor.name %></h3>
+                                        <p style="color: #6b7280; margin: 5px 0;"><%= doctor.specialization || 'Mutaxassislik' %></p>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-top: 15px;">
+                                    <% if (doctor.phone) { %>
+                                        <p style="margin: 5px 0;">
+                                            <i class="fas fa-phone" style="color: #6b7280;"></i>
+                                            <%= doctor.phone %>
+                                        </p>
+                                    <% } %>
+                                    
+                                    <% if (doctor.email) { %>
+                                        <p style="margin: 5px 0;">
+                                            <i class="fas fa-envelope" style="color: #6b7280;"></i>
+                                            <%= doctor.email %>
+                                        </p>
+                                    <% } %>
+                                    
+                                    <% if (doctor.room) { %>
+                                        <p style="margin: 5px 0;">
+                                            <i class="fas fa-door-closed" style="color: #6b7280;"></i>
+                                            Xona: <%= doctor.room %>
+                                        </p>
+                                    <% } %>
+                                    
+                                    <% if (doctor.experience) { %>
+                                        <p style="margin: 5px 0;">
+                                            <i class="fas fa-award" style="color: #6b7280;"></i>
+                                            <%= doctor.experience %> yillik tajriba
+                                        </p>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } else { %>
+                    <div class="dashboard-header text-center">
+                        <i class="fas fa-user-md" style="font-size: 48px; color: #ccc; margin: 20px 0;"></i>
+                        <h3>Shifokorlar topilmadi</h3>
+                    </div>
+                <% } %>
+            <% } %>
+            
+            <% if (page === 'appointments') { %>
+                <div class="dashboard-header">
+                    <div class="d-flex justify-between align-center">
+                        <h2>Navbatlar Ro'yxati</h2>
+                    </div>
+                </div>
+                
+                <div class="dashboard-header">
+                    <h3>Yangi Navbat Qo'shish</h3>
+                    <form method="POST" action="/appointments">
+                        <div class="d-flex gap-10">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Bemor *</label>
+                                <select name="patientId" class="form-control" required>
+                                    <option value="">Bemor tanlang</option>
+                                    <% if (data.patients && data.patients.length > 0) { %>
+                                        <% data.patients.forEach(patient => { %>
+                                            <option value="<%= patient.id %>">
+                                                <%= patient.firstName %> <%= patient.lastName %>
+                                                <% if (patient.phone) { %> (<%= patient.phone %>)<% } %>
+                                            </option>
+                                        <% }) %>
+                                    <% } %>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Shifokor *</label>
+                                <select name="doctorId" class="form-control" required>
+                                    <option value="">Shifokor tanlang</option>
+                                    <% if (data.doctors && data.doctors.length > 0) { %>
+                                        <% data.doctors.forEach(doctor => { %>
+                                            <option value="<%= doctor.id %>">
+                                                <%= doctor.name %> - <%= doctor.specialization || 'Mutaxassislik' %>
+                                            </option>
+                                        <% }) %>
+                                    <% } %>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-10">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Sana va Vaqt *</label>
+                                <input type="datetime-local" name="date" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Sabab</label>
+                                <input type="text" name="reason" class="form-control" 
+                                       placeholder="Navbat sababi">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-calendar-plus"></i> Navbat Qo'shish
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="dashboard-header mt-20">
+                    <h3>Mavjud Navbatlar</h3>
+                    
+                    <% if (data.appointments && data.appointments.length > 0) { %>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Bemor</th>
+                                        <th>Shifokor</th>
+                                        <th>Sana/Vaqt</th>
+                                        <th>Sabab</th>
+                                        <th>Holati</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% data.appointments.forEach(appointment => { %>
+                                        <tr>
+                                            <td><%= appointment.id %></td>
+                                            <td>
+                                                <% if (appointment.Patient) { %>
+                                                    <strong><%= appointment.Patient.firstName %> <%= appointment.Patient.lastName %></strong>
+                                                    <% if (appointment.Patient.phone) { %>
+                                                        <br><small><%= appointment.Patient.phone %></small>
+                                                    <% } %>
+                                                <% } else { %>
+                                                    <span class="text-muted">Bemor topilmadi</span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (appointment.Doctor) { %>
+                                                    <strong><%= appointment.Doctor.name %></strong>
+                                                    <br><small><%= appointment.Doctor.specialization || 'Mutaxassislik' %></small>
+                                                <% } else { %>
+                                                    <span class="text-muted">Shifokor topilmadi</span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <%= new Date(appointment.date).toLocaleDateString('uz-UZ') %>
+                                                <br>
+                                                <small><%= new Date(appointment.date).toLocaleTimeString('uz-UZ', {hour: '2-digit', minute:'2-digit'}) %></small>
+                                            </td>
+                                            <td><%= appointment.reason || '-' %></td>
+                                            <td>
+                                                <% if (appointment.status === 'scheduled') { %>
+                                                    <span style="color: #f59e0b;">
+                                                        <i class="fas fa-clock"></i> Rejalashtirilgan
+                                                    </span>
+                                                <% } else if (appointment.status === 'completed') { %>
+                                                    <span style="color: #10b981;">
+                                                        <i class="fas fa-check"></i> Bajarildi
+                                                    </span>
+                                                <% } else if (appointment.status === 'cancelled') { %>
+                                                    <span style="color: #ef4444;">
+                                                        <i class="fas fa-times"></i> Bekor qilindi
+                                                    </span>
+                                                <% } else { %>
+                                                    <span class="text-muted"><%= appointment.status %></span>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center" style="padding: 40px 20px;">
+                            <i class="fas fa-calendar-times" style="font-size: 48px; color: #ccc; margin: 20px 0;"></i>
+                            <h3>Navbatlar topilmadi</h3>
+                            <p class="text-muted">Yangi navbat qo'shish uchun yuqoridagi formani to'ldiring</p>
+                        </div>
+                    <% } %>
+                </div>
+            <% } %>
+            
+            <% if (page === 'settings') { %>
+                <div class="dashboard-header">
+                    <h2>Sozlamalar</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-user" style="color: #667eea;"></i>
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Faol Sessiya</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-database" style="color: #10b981;"></i>
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Modellar</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-server" style="color: #f59e0b;"></i>
+                        <div class="stat-number">16</div>
+                        <div class="stat-label">API Endpointlar</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-code" style="color: #ef4444;"></i>
+                        <div class="stat-number">v2.0.0</div>
+                        <div class="stat-label">Versiya</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-header mt-20">
+                    <h3>Foydalanuvchi Ma'lumotlari</h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 15px;">
+                        <p><strong>Ism:</strong> <%= user.name %></p>
+                        <p><strong>Email:</strong> <%= user.email %></p>
+                        <p><strong>Rol:</strong> <%= user.role === 'admin' ? 'Administrator' : 'Xodim' %></p>
+                        <p><strong>Sessiya:</strong> <%= new Date().toLocaleString('uz-UZ') %></p>
+                    </div>
+                </div>
+            <% } %>
+            
+            <% if (page === '404') { %>
+                <div class="dashboard-header text-center" style="padding: 60px 20px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 72px; color: #f59e0b; margin: 20px 0;"></i>
+                    <h1>404 - Sahifa Topilmadi</h1>
+                    <p class="text-muted" style="font-size: 18px; margin: 20px 0;">
+                        Siz izlayotgan sahifa mavjud emas yoki o'chirilgan.
+                    </p>
+                    <div class="d-flex gap-10 justify-center">
+                        <a href="/dashboard" class="btn">
+                            <i class="fas fa-home"></i> Bosh Sahifa
+                        </a>
+                        <a href="javascript:history.back()" class="btn" style="background: #6b7280;">
+                            <i class="fas fa-arrow-left"></i> Orqaga
+                        </a>
+                    </div>
+                </div>
+            <% } %>
+            
+        <% } %>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const timeElement = document.getElementById('currentTime');
+            if (timeElement) {
+                timeElement.textContent = now.toLocaleTimeString('uz-UZ', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.querySelector('form[action="/register"]');
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    const password = this.querySelector('input[name="password"]');
+                    const confirmPassword = this.querySelector('input[name="confirmPassword"]');
+                    
+                    if (password && confirmPassword && password.value !== confirmPassword.value) {
+                        e.preventDefault();
+                        alert('⚠️ Parollar mos kelmadi! Iltimos, bir xil parol kiriting.');
+                        password.focus();
+                    }
+                });
+            }
+            
+            const firstInput = document.querySelector('form input:not([type="hidden"])');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        });
+        
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            console.log('🔧 Poliklinika Tizimi - Local Demo Mode');
+            console.log('👤 Demo Login: admin@poliklinika.uz / admin123');
+        }
+    </script>
+</body>
+</html>
